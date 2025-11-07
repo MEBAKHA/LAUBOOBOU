@@ -1,0 +1,88 @@
+/* 🌈==========================================
+   Lauboobou Merite Custom Theme
+   Dibuat oleh: Rakha (Mebakha Siregar)
+   Deskripsi: Tema custom berbasis Bootstrap
+   dengan warna, font, dan komponen khas Lauboobou
+============================================== */
+
+
+// Pastikan variabel & mixin dimuat dari bootstrap
+@use "../bootstrap/scss/functions";
+@use "../bootstrap/scss/variables" as *;
+@use "../bootstrap/scss/mixins" as *;
+@use "../bootstrap/scss/bootstrap";
+
+// 🎨 Warna Khas Lauboobou
+$lauboobou-colors: (
+  "Random": #ffffff,
+  "bhan": #0080ff,
+  "merite": #00d084,
+  "rival": #c505ff,
+  "mr": #411c6b,
+  "ger": #b5612087,
+  "sigma": #e927d587,
+  "bawtie": #f1dd00da,
+  "mark": #ff81a9d1,
+  "zk": #B12C00,
+  "krm": #FE7743,
+  "mucur": #03346E,
+  "zora": #48CFCB,
+  "wark": #F5F5F5,
+  "clief": #2E2E2E,
+  "semitoxic": #7D0A0A,
+  "toxic": #FC4100,
+  "randomXtoxic": #461f12,
+  "bhanXtoxic": #0080ff,
+  "meriteXtoxic": #7E8942,
+  "rivalXtoxic": #E12380,
+  "mrXtoxic": #9F2F36,
+  "gerXtoxic": #D95110,
+  "sigmaXtoxic": #F3346B,
+  "markXtoxic": #FE6155,
+  "zkXtoxic": #D73700,
+  "krmXtoxic": #FD5C22
+);
+
+// 🅰️ Font Custom
+$font-family-base: 'Poppins', sans-serif;
+
+// ✨ Generate kelas warna custom Lauboobou
+@each $name, $color in $lauboobou-colors {
+  .textsty-#{$name} {
+    color: #{$color} !important;
+  }
+
+  .bg-#{$name} {
+    background-color: #{$color} !important;
+  }
+}
+
+// 🔘 Custom buttons
+@each $name, $color in $lauboobou-colors {
+  .pressbutton-#{$name} {
+    @include button-variant($color, darken($color, 10%));
+  }
+}
+
+// 🎖️ Custom badges
+@each $name, $color in $lauboobou-colors {
+  .badgesty-#{$name} {
+    @include badge-variant($color);
+  }
+}
+
+// 🏷️ Custom alerts
+@each $name, $color in $lauboobou-colors {
+  .alertsty-#{$name} {
+    @include alert-variant($color, darken($color, 10%));
+  }
+}
+
+// 🔥 Font Weight Classes
+.fw-super   { font-weight: 900 !important; }
+.fw-ngegas  { font-weight: 700 !important; }
+.fw-semgas  { font-weight: 600 !important; }
+.fw-calm    { font-weight: 400 !important; }
+.fw-santuy  { font-weight: 300 !important; }
+.fw-eibit   { font-weight: 200 !important; }
+.fw-tipis   { font-weight: 100 !important; }
